@@ -1,0 +1,56 @@
+<div class="container">
+  <form 
+    class="form-container"
+    [formGroup]="useForm"
+    (ngSubmit)="onSubmit()"
+  >
+    <div class="form-item">
+      <label for="name">Name</label>
+      <input 
+        id="name"
+        name="name"
+        class="form-input"
+        formControlName="name"
+      />
+
+      @if (useForm.get('name')?.errors && useForm.get('name')?.touched) {
+        <span>The Name field is required</span>
+      }
+    </div>
+
+    <div class="form-action">
+      <button
+        type="button"
+        (click)="onReset()"
+      >Reset</button>
+
+      <button
+        type="submit"
+        [disabled]="useForm.get('name')?.errors"
+      >Save</button>
+    </div>
+  </form>
+
+  <div class="table-container">
+    <table>
+      <thead>
+        <tr>
+          <td>Name</td>
+        </tr>
+      </thead>
+      <tbody>
+        @if (tableData.length > 0) {
+          @for (item of tableData; track $index) {
+            <tr>
+              <td>{{item}}</td>
+            </tr>
+          }
+        } @else {
+          <tr>
+            <td>No Data</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>
